@@ -90,7 +90,7 @@ static int callback(void *data, struct jyOutput *output)
 	const char *value;
 
 	// fill msg with the first value as string
-	if (jary_output_str(output, 0, value) != JARY_OK)
+	if (jary_output_str(output, 0, &value) != JARY_OK)
 		return JARY_INT_CRASH; // crash the runtime
 
         *(char**) data = strdup(value);
