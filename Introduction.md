@@ -16,7 +16,14 @@ The JARY Project is an attempt to become the standard way of creating rules that
 ## How do I get in touch?
 Any specific inquiries can be directed to this email raznan[.]work@gmail[.]com. For the repository itself, please create an issue on the repo with the appropriate label. There's no official procedure in-place as of yet, just apply the common decorum in most Open Source project. Be nice or be useful. Choose. 
 
-
 **DO NOT ASK TO ASK**
 
- 
+## Upfront Guarantee
+The following are promises that I intend to uphold, while physically able, until October 1, 2027:
+1. I will push code commits regularly at a minimum once a month.
+2. Distributed stable version, if any, will be maintained.
+3. Security notice will be priority immediately after discovery. 
+
+The extension of this guarantee will be under my discretion and influence by the project adoption rate.
+
+
