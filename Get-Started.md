@@ -103,7 +103,6 @@ int main(int argc, const char **argv)
 	const char *filepath = argv[1];
 
 	struct jary *jary;
-	int	     event;
 
 	if (jary_open(&jary) != JARY_OK)
 		goto PANIC;
@@ -113,6 +112,8 @@ int main(int argc, const char **argv)
 
 	// create 10 failed logon event
 	for (int i = 0; i < 10; ++i) {
+                unsigned int event;
+
 		if (jary_event(jary, "user", &event) != JARY_OK)
 			goto PANIC;
 
