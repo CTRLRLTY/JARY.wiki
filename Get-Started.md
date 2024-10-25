@@ -32,3 +32,46 @@ Reconfigure the build directory to include other options. Finally compile the sh
 cmake --build ./build --target=jary
 cmake --install ./build --component=jary
 ```
+
+# Hello World! | C
+> Readers are required to understand C to follow this section  
+
+Let's see a simple example on how to use the Library. First, setup the project directory:
+```sh
+mkdir hello_world
+cd hello_world
+```
+Create a `rule.jary` rule file containing the following code:
+
+```
+import mark
+
+ingress user {
+  field:
+     name string
+     activity string
+}
+
+rule count_fail_login {
+  match:
+    $user.name exact "root"
+    $user.activity regex /fail/
+    $user within 10s
+
+  action:
+    mark.mark(user.name)
+}
+
+rule auth_brute_force {
+  match:
+    $user.activity regex /fail/
+
+  condition:
+    mark.count($user.name) > 5
+
+  action:
+    mark.unmark($user.name)
+}
+```
+
+
