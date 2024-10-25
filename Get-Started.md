@@ -38,8 +38,8 @@ cmake --install ./build --component=jary
 
 Let's see a simple example on how to use the Library. First, setup the project directory:
 ```sh
-mkdir hello_world
-cd hello_world
+mkdir example
+cd example
 ```
 Create a `rule.jary` rule file containing the following code:
 
@@ -128,7 +128,7 @@ int main(int argc, const char **argv)
 	if (jary_execute(jary) != JARY_OK)
 		goto PANIC;
 
-	printf("output result: %s", *msg);
+	printf("output: %s", *msg);
 
 	goto FINISH;
 
@@ -140,6 +140,20 @@ FINISH:
 
 	return 0;
 }
+```
+
+Finally all we need to do is compile and run it:
+
+```sh
+gcc ./main.c -ljary -o example
+
+./example rule.jary
+```
+
+If you see the following strings printed on your terminal, then congrats! You just used Jary for the first time.
+
+```
+output: must've been the wind
 ```
 
 
