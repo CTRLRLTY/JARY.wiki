@@ -1,6 +1,6 @@
 # First Base
 
-This Wiki contains all information that a potential user might need to use Jary. Everything mentioned on the Wiki may be subjected to change, **but not regressed**, as it is a living document. There's only one person (me) working on this project and sadly I am not a man of many words. If any person requires further need of comments for a particular subject, one can write an issue under the label "Wiki" which will be subjected to on a best effort basis. 
+This Wiki contains all information that a potential user might need to use Jary. Everything mentioned on the Wiki may be subjected to change, **but not regressed**, as it is a living document. There's only one person (me) working on this project and sadly I am not a man of many words. If any person requires further need of comment for a particular subject, one can write an issue under the label "Wiki" which will be subjected to on a best effort basis. 
 
 > The wiki will be **migrated** to a better solution when the project is more stable.
 
@@ -13,3 +13,10 @@ The JARY Project is an attempt to become the standard way of creating rules that
 
 > More approach **will be added** in the future. Feedback needed.
 
+## How do I get in touch?
+Any specific inquiries can be directed to this email raznan[.]work@gmail[.]com. For the repository itself, please create an issue on the repo with the appropriate label. There's no official procedure in-place as of yet, just apply the common decorum in most Open Source project. Be nice or be useful. Choose. 
+
+
+**DO NOT ASK TO ASK**
+
+ 
