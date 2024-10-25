@@ -116,10 +116,10 @@ int main(int argc, const char **argv)
 		if (jary_event(jary, "user", &event) != JARY_OK)
 			goto PANIC;
 
-		if (jary_field(jary, event, "name", "root") != JARY_OK)
+		if (jary_field_str(jary, event, "name", "root") != JARY_OK)
 			goto PANIC;
 
-		if (jary_field(jary, event, "activity", "failed login") != JARY_OK)
+		if (jary_field_str(jary, event, "activity", "failed login") != JARY_OK)
 			goto PANIC;
 	}
 
