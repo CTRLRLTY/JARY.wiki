@@ -155,7 +155,7 @@ If you see the following strings printed on your terminal, then congrats! You ju
 ```
 output: must've been the wind
 ```
-
-
-
-
+# What's next?
+Check out the API reference and rule reference wiki page to fully understand what we have created.
+* API reference page: \<insert link\> 
+* Rule reference page: \<insert link\>
