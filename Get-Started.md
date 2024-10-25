@@ -33,7 +33,7 @@ cmake --build ./build --target=jary
 cmake --install ./build --component=jary
 ```
 
-# Hello World! | C
+# Example in C
 > Readers are required to understand C to follow this section  
 
 Let's see a simple example on how to use the Library. First, setup the project directory:
@@ -55,7 +55,7 @@ ingress user {
 rule count_fail_login {
   match:
     $user.name exact "root"
-    $user.activity regex /fail/
+    $user.activity regex /failed/
     $user within 10s
 
   action:
@@ -64,15 +64,84 @@ rule count_fail_login {
 
 rule auth_brute_force {
   match:
-    $user.activity regex /fail/
+    $user.activity regex /failed/
     $user within 10s
 
   condition:
     mark.count($user.name) > 5
 
+  output:
+    "must've been the wind" 
+
   action:
     mark.unmark($user.name)
 }
 ```
+
+Now we'll create a C program that'll feed the runtime with 10 user events.
+
+```c
+#include <jary.h>
+#include <stdio.h>
+
+static int callback(void *data, struct jyOutput *output)
+{
+	char **msg = data;
+
+	// fill msg with the first value as string
+	if (jary_output_str(output, 0, msg) != JARY_OK)
+		return JARY_INT_CRASH; // crash the runtime
+
+	return JARY_OK;
+}
+
+int main(int argc, const char **argv)
+{
+	const char *filepath = argv[1];
+
+	struct jary *jary;
+	int	     event;
+
+	if (jary_open(&jary) != JARY_OK)
+		goto PANIC;
+
+	if (jary_compile_file(jary, filepath) != JARY_OK)
+		goto PANIC;
+
+	// create 10 failed logon event
+	for (int i = 0; i < 10; ++i) {
+		if (jary_event("user", &event) != JARY_OK)
+			goto PANIC;
+
+		if (jary_field(event, "name", "root") != JARY_OK)
+			goto PANIC;
+
+		if (jary_field(event, "activity", "failed login") != JARY_OK)
+			goto PANIC;
+	}
+
+	char **msg;
+
+	if (jary_rule_clbk(jary, "auth_brute_force", callback, msg) != JARY_OK)
+		goto PANIC;
+
+	if (jary_execute(jary) != JARY_OK)
+		goto PANIC;
+
+	printf("output result: %s", *msg);
+
+	goto FINISH;
+
+PANIC:
+	fprintf(stderr, "%s", jary_errmsg(jary));
+
+FINISH:
+	jary_close(jary);
+
+	return 0;
+}
+```
+
+
 
 
