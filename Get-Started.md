@@ -59,7 +59,7 @@ rule count_fail_login {
     $user within 10s
 
   action:
-    mark.mark(user.name)
+    mark.mark($user.name)
 }
 
 rule auth_brute_force {
