@@ -110,13 +110,13 @@ int main(int argc, const char **argv)
 
 	// create 10 failed logon event
 	for (int i = 0; i < 10; ++i) {
-		if (jary_event("user", &event) != JARY_OK)
+		if (jary_event(jary, "user", &event) != JARY_OK)
 			goto PANIC;
 
-		if (jary_field(event, "name", "root") != JARY_OK)
+		if (jary_field(jary, event, "name", "root") != JARY_OK)
 			goto PANIC;
 
-		if (jary_field(event, "activity", "failed login") != JARY_OK)
+		if (jary_field(jary, event, "activity", "failed login") != JARY_OK)
 			goto PANIC;
 	}
 
