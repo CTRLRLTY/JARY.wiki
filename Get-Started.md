@@ -83,14 +83,17 @@ Now we'll create a C program that'll feed the runtime with 10 user events.
 ```c
 #include <jary.h>
 #include <stdio.h>
+#include <string.h>
 
 static int callback(void *data, struct jyOutput *output)
 {
-	char **msg = data;
+	const char *value;
 
 	// fill msg with the first value as string
-	if (jary_output_str(output, 0, msg) != JARY_OK)
+	if (jary_output_str(output, 0, value) != JARY_OK)
 		return JARY_INT_CRASH; // crash the runtime
+
+        *(char**) data = strdup(value);
 
 	return JARY_OK;
 }
@@ -120,9 +123,9 @@ int main(int argc, const char **argv)
 			goto PANIC;
 	}
 
-	char **msg;
+	char *msg;
 
-	if (jary_rule_clbk(jary, "auth_brute_force", callback, msg) != JARY_OK)
+	if (jary_rule_clbk(jary, "auth_brute_force", callback, &msg) != JARY_OK)
 		goto PANIC;
 
 	if (jary_execute(jary) != JARY_OK)
