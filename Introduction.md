@@ -23,6 +23,7 @@ The following are promises that I intend to uphold, while physically able, until
 1. I will push code commits regularly at a minimum once a month.
 2. Distributed stable version, if any, will be maintained.
 3. Security notice will be priority immediately after discovery. 
+4. GNU/Linux support on AMD64 architecture
 
 The extension of this guarantee will be under my discretion and influence by the project adoption rate.
 
