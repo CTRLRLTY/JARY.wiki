@@ -65,6 +65,7 @@ rule count_fail_login {
 rule auth_brute_force {
   match:
     $user.activity regex /fail/
+    $user within 10s
 
   condition:
     mark.count($user.name) > 5
