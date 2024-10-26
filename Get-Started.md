@@ -52,14 +52,14 @@ ingress user {
      activity string
 }
 
-rule count_fail_login {
+rule count_root_fail_login {
   match:
     $user.name exact "root"
     $user.activity regex /failed/
     $user within 10s
 
   action:
-    mark.mark($user.name)
+    mark.mark("failed_" .. $user.name)
 }
 
 rule auth_brute_force {
@@ -68,15 +68,16 @@ rule auth_brute_force {
     $user within 10s
 
   condition:
-    mark.count($user.name) > 5
+    mark.count("failed_" .. $user.name) > 5
 
   output:
     "must've been the wind" 
 
   action:
-    mark.unmark($user.name)
+    mark.unmark("failed_" .. $user.name)
 }
 ```
+The rule above essentially just created 2 rules named `count_root_fail_login` and `auth_brute_force`. The first rule will increment a counter by 1 whenever a user named root contained the word "failed" in the activity field. The second rule then will output the string "must've been the wind" if the counter that for that failed user reached 5 or more and then reset the counter.  
 
 Now we'll create a C program that'll feed the runtime with 10 user events.
 
