@@ -46,6 +46,7 @@ Create a `rule.jary` rule file containing the following code:
 ```
 import mark
 
+// define the expected structure of the user event
 ingress user {
   field:
      name string
@@ -54,11 +55,16 @@ ingress user {
 
 rule count_root_fail_login {
   match:
+    // Match only if the name of the user is root
     $user.name exact "root"
+    // Match only for failed activity
     $user.activity regex /failed/
-    $user within 10s
+
+    // only check for user event within the last 10 seconds
+    $user within 10s 
 
   action:
+    // increment failed_root counter by 1
     mark.mark("failed_root")
 }
 
@@ -68,16 +74,20 @@ rule auth_brute_force {
     $user within 10s
 
   condition:
+    // check if failed_<user> counter > 5
     mark.count("failed_" .. $user.name) > 5
 
-  output:
-    "must've been the wind" 
+  output: // The values here will be returned to the callback
+    "must've been the wind" // 0th value
 
   action:
+    // reset the counter to 0
     mark.unmark("failed_" .. $user.name)
 }
 ```
-The rule above essentially just created 2 rules named `count_root_fail_login` and `auth_brute_force`. The first rule will increment a counter by 1 whenever a user named root contained the word "failed" in the activity field. The second rule then will output the string "must've been the wind" if the counter that for that failed user reached 5 or more and then reset the counter.  
+The rule above essentially just created 2 rules named `count_root_fail_login` and `auth_brute_force`. The first rule will increment a counter by 1 whenever a user named root contained the word "failed" in the activity field. The second rule then will output the string "must've been the wind" if the counter for that failed user reached 5 or more and then reset the counter. 
+
+> Rules are executed top to bottom
 
 Next we'll need to create a program that'll feed the runtime with 10 user events.
 
@@ -86,15 +96,19 @@ Next we'll need to create a program that'll feed the runtime with 10 user events
 #include <stdio.h>
 #include <string.h>
 
+// This function will be called each time auth_brute_force rule gets triggered.
+// PARAM1 data  : Contains any data given as the 4th argument to jary_rule_clbk
+// PARAM2 output: Contain values set by the output section in the rule
 static int callback(void *data, struct jyOutput *output)
 {
 	const char *value;
 
-	// fill msg with the first value as string
+	// Get the first value of the output section as string
 	if (jary_output_str(output, 0, &value) != JARY_OK)
 		return JARY_INT_CRASH; // crash the runtime
 
-        *(char**) data = strdup(value);
+	// Copy the value into the msg variable
+	*(char **) data = strdup(value);
 
 	return JARY_OK;
 }
@@ -113,23 +127,30 @@ int main(int argc, const char **argv)
 
 	// create 10 failed logon event
 	for (int i = 0; i < 10; ++i) {
-                unsigned int event;
+		unsigned int event;
 
+		// create a user event
 		if (jary_event(jary, "user", &event) != JARY_OK)
 			goto PANIC;
 
+		// set user.name = "root"
 		if (jary_field_str(jary, event, "name", "root") != JARY_OK)
 			goto PANIC;
 
-		if (jary_field_str(jary, event, "activity", "failed login") != JARY_OK)
+		// set user.activity = "failed login"
+		if (jary_field_str(jary, event, "activity", "failed login")
+		    != JARY_OK)
 			goto PANIC;
 	}
 
+	// This will contain the value from the output section
 	char *msg;
 
+	// Attach a callback to auth_brute_force rule
 	if (jary_rule_clbk(jary, "auth_brute_force", callback, &msg) != JARY_OK)
 		goto PANIC;
 
+	// Execute all rules
 	if (jary_execute(jary) != JARY_OK)
 		goto PANIC;
 
