@@ -125,7 +125,7 @@ int main(int argc, const char **argv)
 	if (jary_compile_file(jary, filepath) != JARY_OK)
 		goto PANIC;
 
-	// create 10 failed logon event
+	// create 10 user event
 	for (int i = 0; i < 10; ++i) {
                 // numeric handle to the created event
                 // used to reference the event
