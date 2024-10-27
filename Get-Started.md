@@ -117,6 +117,7 @@ int main(int argc, const char **argv)
 {
 	const char *filepath = argv[1];
 
+        // opaque pointer to the jary context
 	struct jary *jary;
 
 	if (jary_open(&jary) != JARY_OK)
