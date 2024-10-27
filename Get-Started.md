@@ -127,6 +127,8 @@ int main(int argc, const char **argv)
 
 	// create 10 failed logon event
 	for (int i = 0; i < 10; ++i) {
+                // numeric handle to the created event
+                // used to reference the event
 		unsigned int event;
 
 		// create a user event
