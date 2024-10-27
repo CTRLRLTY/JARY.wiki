@@ -101,6 +101,8 @@ Next we'll need to create a program that'll feed the runtime with 10 user events
 // PARAM2 output: Contain values set by the output section in the rule
 static int callback(void *data, struct jyOutput *output)
 {
+        // Every outputted value lifetime ends when this function ends.
+        // Do not refer outside of this function. Always copy.
 	const char *value;
 
 	// Get the first value of the output section as string
