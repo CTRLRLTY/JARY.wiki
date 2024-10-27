@@ -57,7 +57,7 @@ rule count_root_fail_login {
   match:
     // Match only if the name of the user is root
     $user.name exact "root"
-    // Match only for failed activity
+    // Match only for activity containing the word failed
     $user.activity regex /failed/
 
     // only check for user event within the last 10 seconds
