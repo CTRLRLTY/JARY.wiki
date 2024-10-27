@@ -78,7 +78,7 @@ rule auth_brute_force {
     mark.count("failed_" .. $user.name) > 5
 
   output: // The values here will be returned to the callback
-    "must've been the wind" // 0th value
+    "must've been the wind" // 0th index
 
   action:
     // reset the counter to 0
