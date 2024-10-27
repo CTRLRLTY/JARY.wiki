@@ -97,7 +97,7 @@ Next we'll need to create a program that'll feed the runtime with 10 user events
 #include <string.h>
 
 // This function will be called each time auth_brute_force rule gets triggered.
-// PARAM1 data  : Contains any data given as the 4th argument to jary_rule_clbk
+// PARAM1 data  : Any value given as the 4th argument to jary_rule_clbk
 // PARAM2 output: Contain values set by the output section in the rule
 static int callback(void *data, struct jyOutput *output)
 {
