@@ -131,7 +131,7 @@ int main(int argc, const char **argv)
                 // used to reference the event
 		unsigned int event;
 
-		// create a user event
+		// queue a user event
 		if (jary_event(jary, "user", &event) != JARY_OK)
 			goto PANIC;
 
