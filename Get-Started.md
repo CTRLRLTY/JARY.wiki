@@ -145,7 +145,7 @@ int main(int argc, const char **argv)
 			goto PANIC;
 	}
 
-	// This will contain the value from the output section
+	// This will contain the 1st value of the output section
 	char *msg;
 
 	// Attach a callback to auth_brute_force rule
