@@ -21,7 +21,7 @@ git switch latest
 ## Compiling the library
 Configure the `cmake` project into a `build` folder as a **release** build: 
 ```sh
-cmake -DCMAKE_BUILD_TYPE=Release -S . -B ./build
+cmake -DCMAKE_BUILD_TYPE=Debug -S . -B ./build
 ```
 Other options that can effect the build process can be checked by using the `-LH` flag on the build directory:
 ```sh
