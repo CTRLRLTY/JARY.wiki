@@ -122,7 +122,7 @@ int main(int argc, const char **argv)
         // opaque pointer to the jary context
 	struct jary *jary;
 
-	if (jary_open(&jary) != JARY_OK)
+	if (jary_open(&jary, NULL) != JARY_OK)
 		goto PANIC;
 
 	if (jary_compile_file(jary, filepath) != JARY_OK)
