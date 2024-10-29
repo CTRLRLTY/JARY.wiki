@@ -29,7 +29,7 @@ cmake -LH ./build/
 ```
 Reconfigure the build directory to include other options. Finally compile the shared module and install it:
 ```sh
-sudo cmake --build ./build --target=jary
+sudo cmake --build ./build
 sudo cmake --install ./build --component=jary
 sudo ldconfig
 ```
@@ -162,7 +162,7 @@ int main(int argc, const char **argv)
 	if (jary_execute(jary) != JARY_OK)
 		goto PANIC;
 
-	printf("output: %s", *msg);
+	printf("output: %s", msg);
 
 	goto FINISH;
 
