@@ -57,8 +57,8 @@ rule count_root_fail_login {
   match:
     // Match only if the name of the user is root
     $user.name exact "root"
-    // Match for any activity containing the string "failed"
-    $user.activity regex /failed/
+    // Match only if the activity of the user is "failed login"
+    $user.activity exact "failed login"
 
     // only check for user event within the last 10 seconds
     $user within 10s 
@@ -70,7 +70,9 @@ rule count_root_fail_login {
 
 rule auth_brute_force {
   match:
-    $user.activity regex /failed/
+    // Match only if the activity of the user is "failed login"
+    $user.activity exact "failed login"
+
     $user within 10s
 
   condition:
@@ -85,7 +87,7 @@ rule auth_brute_force {
     mark.unmark("failed_" .. $user.name)
 }
 ```
-The rule above essentially just created 2 rules named `count_root_fail_login` and `auth_brute_force`. The first rule will increment a counter by 1 whenever a user named root contained the word "failed" in the activity field. The second rule then will output the string "must've been the wind" if the counter for that failed user reached 5 or more and then reset the counter. 
+The rule above essentially just created 2 rules named `count_root_fail_login` and `auth_brute_force`. The first rule will increment a counter by 1 whenever a user named **root** had a **failed login** activity. The second rule then will output the string "must've been the wind" if the counter for that failed user reached 5 or more and then reset the counter. 
 
 > Rules are executed top to bottom
 
