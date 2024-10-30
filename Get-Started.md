@@ -173,7 +173,7 @@ PANIC:
 	fprintf(stderr, "%s\n", jary_errmsg(jary));
         goto FINISH;
 
-COMPILE_FAIL
+COMPILE_FAIL:
         fprintf(stderr, "%s\n", compile_errmsg);
         jary_free(compile_errmsg);
 
