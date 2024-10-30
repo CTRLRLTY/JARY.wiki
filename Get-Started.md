@@ -121,6 +121,9 @@ static int callback(void *data, const struct jyOutput *output)
 int main(int argc, const char **argv)
 {
 	const char *filepath = argv[1];
+        
+        // will be allocated if there's a compile error. Must be deallocated using jary_free(). 
+        char *compile_errmsg;
 
         // opaque pointer to the jary context
 	struct jary *jary;
@@ -128,8 +131,8 @@ int main(int argc, const char **argv)
 	if (jary_open(&jary, NULL) != JARY_OK)
 		goto PANIC;
 
-	if (jary_compile_file(jary, filepath) != JARY_OK)
-		goto PANIC;
+	if (jary_compile_file(jary, filepath, &compile_errmsg) != JARY_OK)
+		goto COMPILE_FAIL;
 
 	// create 10 user event
 	for (int i = 0; i < 10; ++i) {
@@ -168,6 +171,10 @@ int main(int argc, const char **argv)
 
 PANIC:
 	fprintf(stderr, "%s", jary_errmsg(jary));
+
+COMPILE_FAIL
+        fprintf(stderr, "%s", compile_errmsg);
+        jary_free(compile_errmsg);
 
 FINISH:
 	jary_close(jary);
