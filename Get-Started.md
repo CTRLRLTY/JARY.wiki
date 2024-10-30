@@ -165,7 +165,7 @@ int main(int argc, const char **argv)
 	if (jary_execute(jary) != JARY_OK)
 		goto PANIC;
 
-	printf("output: %s", msg);
+	printf("output: %s\n", msg);
 
 	goto FINISH;
 
