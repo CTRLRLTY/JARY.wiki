@@ -170,10 +170,11 @@ int main(int argc, const char **argv)
 	goto FINISH;
 
 PANIC:
-	fprintf(stderr, "%s", jary_errmsg(jary));
+	fprintf(stderr, "%s\n", jary_errmsg(jary));
+        goto FINISH;
 
 COMPILE_FAIL
-        fprintf(stderr, "%s", compile_errmsg);
+        fprintf(stderr, "%s\n", compile_errmsg);
         jary_free(compile_errmsg);
 
 FINISH:
