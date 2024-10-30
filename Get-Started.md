@@ -189,7 +189,7 @@ Finally all we need to do is compile and run it:
 ```sh
 gcc ./main.c -ljary -o example
 
-./example rule.jary
+./example ./rule.jary
 ```
 
 If you see the following strings printed on your terminal, then congrats! You just used Jary for the first time.
