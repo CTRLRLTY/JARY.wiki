@@ -5,7 +5,7 @@ Currently, JARY is provided as an ELF64 shared module and must be compiled from 
 Compiling the shared module requires a couple of packages to be installed on your GNU/Linux system:
 * cmake >= 3.22
 * gcc >= 13.3
-* sqlite3 >= 3.4
+* libsqlite3 >= 3.4
 
 
 ## Get the source
