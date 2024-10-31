@@ -155,7 +155,7 @@ int main(int argc, const char **argv)
 	}
 
 	// This will contain the 1st value of the output section
-	char *msg;
+	char *msg = "nothing?";
 
 	// Attach a callback to auth_brute_force rule
 	if (jary_rule_clbk(jary, "auth_brute_force", callback, &msg) != JARY_OK)
