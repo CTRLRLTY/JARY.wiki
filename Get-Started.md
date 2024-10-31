@@ -29,8 +29,8 @@ cmake -LH ./build/
 ```
 Reconfigure the build directory to include other options. Finally compile the shared module and install it:
 ```sh
-sudo cmake --build ./build
-sudo cmake --install ./build --component=jary
+sudo cmake --build ./build --target=jary --target=mark
+sudo cmake --install ./build 
 sudo ldconfig
 ```
 
