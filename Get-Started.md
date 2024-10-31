@@ -104,8 +104,8 @@ Next we'll need to create a program that'll feed the runtime with 10 user events
 // PARAM2 output: Contain values set by the output section in the rule
 static int callback(void *data, const struct jyOutput *output)
 {
-        // Every outputted value lifetime ends when this function ends.
-        // Do not refer outside of this function. Always copy.
+	// Every outputted value lifetime ends when this function ends.
+	// Do not refer outside of this function. Always copy.
 	const char *value;
 
 	// Get the first value of the output section as string
@@ -121,23 +121,30 @@ static int callback(void *data, const struct jyOutput *output)
 int main(int argc, const char **argv)
 {
 	const char *filepath = argv[1];
-        
-        // will be allocated if there's a compile error. Must be deallocated using jary_free(). 
-        char *compile_errmsg;
 
-        // opaque pointer to the jary context
+	// will be allocated if there's a compile error. Must be deallocated
+	// using jary_free().
+	char *compile_errmsg;
+
+	// opaque pointer to the jary context
 	struct jary *jary;
 
 	if (jary_open(&jary, NULL) != JARY_OK)
 		goto PANIC;
 
-	if (jary_compile_file(jary, filepath, &compile_errmsg) != JARY_OK)
+	switch (jary_compile_file(jary, filepath, &compile_errmsg)) {
+	case JARY_OK:
+                break;
+        case JARY_ERR_COMPILE:
 		goto COMPILE_FAIL;
+	default:
+		goto PANIC;
+	}
 
 	// create 10 user event
 	for (int i = 0; i < 10; ++i) {
-                // numeric handle to the created event
-                // used to reference the event
+		// numeric handle to the created event
+		// used to reference the event
 		unsigned int event;
 
 		// queue a user event
@@ -165,17 +172,17 @@ int main(int argc, const char **argv)
 	if (jary_execute(jary) != JARY_OK)
 		goto PANIC;
 
-	printf("output: %s\n", msg);
+	printf("output: %s", msg);
 
 	goto FINISH;
 
 PANIC:
 	fprintf(stderr, "%s\n", jary_errmsg(jary));
-        goto FINISH;
+	goto FINISH;
 
 COMPILE_FAIL:
-        fprintf(stderr, "%s\n", compile_errmsg);
-        jary_free(compile_errmsg);
+	fprintf(stderr, "%s\n", compile_errmsg);
+	jary_free(compile_errmsg);
 
 FINISH:
 	jary_close(jary);
