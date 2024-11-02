@@ -205,6 +205,6 @@ If you see the following strings printed on your terminal, then congrats! You ju
 output: must've been the wind
 ```
 # What's next?
-Check out the API reference and rule reference wiki page to fully understand what we have created.
-* API reference page: \<insert link\> 
-* Rule reference page: \<insert link\>
+Check out the following documentation to understand the previous example in detail:
+* API reference page: [`JARY/doc/c_api_reference.md`](#)
+* Rule reference: [`JARY/doc/rule_reference.md`](https://github.com/CTRLRLTY/JARY/blob/master/doc/rule_reference.md)
