@@ -141,7 +141,7 @@ apt install cmake libsqlite3-dev
 ```
 
 <details>
-<summary><b>Package Detail</b></summary>
+<summary><b>Package detail</b></summary>
 
 ```sh
 # apt show cmake    
