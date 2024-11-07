@@ -206,5 +206,5 @@ output: must've been the wind
 ```
 # What's next?
 Check out the following documentation to understand the previous example in detail:
-* API reference page: [`JARY/doc/c_api_reference.md`](#)
+* API reference page: [`JARY/doc/c_api_reference.md`](https://github.com/CTRLRLTY/JARY/blob/master/doc/c_api_reference.md)
 * Rule reference: [`JARY/doc/rule_reference.md`](https://github.com/CTRLRLTY/JARY/blob/master/doc/rule_reference.md)
