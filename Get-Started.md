@@ -199,10 +199,10 @@ The source code can be downloaded from the repo using git:
 ```sh
 git clone https://github.com/CTRLRLTY/JARY.git
 ```
-Then switch to the `latest` branch:
+Then switch to the `0.x` branch:
 ```sh
 cd JARY
-git switch latest
+git switch 0.x
 ```
 ## Compiling the library
 Configure the `cmake` project into a `build` folder as a **release** build: 
